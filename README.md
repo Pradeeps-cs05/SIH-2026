@@ -59,6 +59,38 @@ The onboard perception pipeline time-synchronizes sensor streams, applies a conf
 
 ## How to Run
 
-To be added
+### Prerequisites
+* Ubuntu 22.04 LTS
+* ROS 2 Humble Hawksbill
+* Gazebo & RViz2
+* Python 3.10+ and `colcon` build tools
 
-*(Repository: `https://github.com/Pradeeps-cs05/SIH-2026.git` — Detailed `git clone`, `colcon build`, and `ros2 launch` instructions will be updated once the ROS 2 workspace is pushed.)*
+### Setup & Simulation Steps
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Pradeeps-cs05/SIH-2026.git
+   cd SIH-2026
+   ```
+
+2. **Source ROS 2 Humble and install dependencies:**
+   ```bash
+   source /opt/ros/humble/setup.bash
+   rosdep install --from-paths src --ignore-src -r -y
+   ```
+
+3. **Build the ROS 2 workspace:**
+   ```bash
+   colcon build --symlink-install
+   source install/setup.bash
+   ```
+
+4. **Launch the Fog Defender Gazebo simulation and RViz2:**
+   ```bash
+   ros2 launch fog_defender_sim mine_simulation.launch.py
+   ```
+
+5. **Monitor telemetry and alerts:**
+   * Use **RViz2** to view live LiDAR/Radar obstacle detection, SLAM mapping, and risk costmaps.
+   * Use the HMI / Control Room dashboard to track vehicle status and TTC collision warnings.
+
+*(Note: Hardware deployment instructions for Raspberry Pi 5 and ESP32-S3 nodes will be added in the next development phase.)*
